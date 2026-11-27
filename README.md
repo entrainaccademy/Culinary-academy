@@ -15,6 +15,20 @@ If the JSON key is saved locally, run `./scripts/configure-enquiry-sheet.ps1 -Cr
 
 The form reports an error until these values are configured; it never displays success for a failed write. Google Sheets sharing controls access to the whole file. For different visibility of individual fields or rows, use separate files with different sharing settings or an authenticated dashboard; hidden tabs and protected ranges are not private from file viewers.
 
+### CRM enquiry delivery
+
+Set `CULINARY_SHEET_SECRET` in the website's server environment to the same private value used by the CRM backend. Redeploy the website after setting it. Once a form submission is saved to the Sheet, the server sends it to the CRM. A CRM outage is logged, while the successful Sheet submission still receives a success response. The secret is never sent to the visitor's browser.
+
+To import existing rows from the `Enquiries` tab (starting at row 3, excluding the original test row), call the protected backfill action once after deployment:
+
+```powershell
+$secret = Read-Host "Enter the CRM integration secret"
+Invoke-RestMethod -Method Post -Uri "https://www.entrainacademy.co/api/enquiries?backfill=crm" -Headers @{ "x-integration-key" = $secret }
+Remove-Variable secret
+```
+
+The response reports how many rows were processed and how many new leads were created. Repeating it is safe: the CRM uses each enquiry's source key to avoid importing the same row twice. An enquiry with a phone number already in CRM is linked to that lead instead of replacing the existing lead.
+
 First, run the development server:
 
 ```bash

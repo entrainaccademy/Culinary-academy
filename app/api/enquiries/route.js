@@ -1,4 +1,4 @@
-import { createSign } from "node:crypto";
+import { createHash, createSign, timingSafeEqual } from "node:crypto";
 import { courseDetails } from "@/lib/courses";
 
 export const runtime = "nodejs";
@@ -9,7 +9,7 @@ function encodeBase64Url(value) {
   return Buffer.from(JSON.stringify(value)).toString("base64url");
 }
 
-async function getGoogleAccessToken(email, privateKey) {
+export async function getGoogleAccessToken(email, privateKey) {
   const now = Math.floor(Date.now() / 1000);
   const unsignedToken = `${encodeBase64Url({ alg: "RS256", typ: "JWT" })}.${encodeBase64Url({
     iss: email,
@@ -39,7 +39,51 @@ function clean(value, maxLength) {
   return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
 }
 
+async function backfillCrm(request) {
+  const secret = process.env.CULINARY_SHEET_SECRET || "";
+  const supplied = request.headers.get("x-integration-key") || "";
+  if (secret.length < 32 || !supplied || !timingSafeEqual(createHash("sha256").update(secret).digest(), createHash("sha256").update(supplied).digest())) {
+    return Response.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const { GOOGLE_SHEET_ID, GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY } = process.env;
+  if (!GOOGLE_SHEET_ID || !GOOGLE_SERVICE_ACCOUNT_EMAIL || !GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY) {
+    return Response.json({ error: "Google Sheet is not configured" }, { status: 503 });
+  }
+  try {
+    const token = await getGoogleAccessToken(GOOGLE_SERVICE_ACCOUNT_EMAIL, GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY.replace(/\\n/g, "\n"));
+    const range = encodeURIComponent("Enquiries!A3:G");
+    const sheetResponse = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(GOOGLE_SHEET_ID)}/values/${range}`, {
+      headers: { Authorization: `Bearer ${token}` }, cache: "no-store",
+    });
+    if (!sheetResponse.ok) throw new Error(`Google Sheets read failed (${sheetResponse.status})`);
+    const { values = [] } = await sheetResponse.json();
+    const items = values.filter((row) => row[0] && row[1] && row[2] && row[4]).map((row) => ({
+      sourceKey: "culinary:" + createHash("sha256").update([GOOGLE_SHEET_ID, 1012543278, row[0], row[2]].join(":")).digest("hex"),
+      submittedAt: row[0], name: row[1], phone: row[2], location: row[3] || "",
+      course: row[4], message: row[5] || "", source: row[6] || "",
+    }));
+    const results = [];
+    for (let index = 0; index < items.length; index += 20) {
+      const crmResponse = await fetch("https://crm-backend-f48x.onrender.com/api/integrations/culinary", {
+        method: "POST", headers: { "Content-Type": "application/json", "x-integration-key": secret },
+        body: JSON.stringify({ items: items.slice(index, index + 20) }), cache: "no-store",
+      });
+      const crmResult = await crmResponse.json();
+      if (!crmResponse.ok || crmResult.results?.some((result) => result.result === "error")) {
+        console.error("CRM backfill failed:", crmResponse.status, crmResult);
+        return Response.json({ error: "CRM backfill failed", processed: results.length }, { status: 502 });
+      }
+      results.push(...crmResult.results);
+    }
+    return Response.json({ ok: true, processed: results.length, created: results.filter((result) => result.result === "created").length });
+  } catch (error) {
+    console.error("CRM backfill failed:", error);
+    return Response.json({ error: "CRM backfill failed" }, { status: 502 });
+  }
+}
+
 export async function POST(request) {
+  if (new URL(request.url).searchParams.get("backfill") === "crm") return backfillCrm(request);
   if (!request.headers.get("content-type")?.includes("application/json")) {
     return Response.json({ error: "Invalid request." }, { status: 415 });
   }
@@ -82,16 +126,39 @@ export async function POST(request) {
       GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY.replace(/\\n/g, "\n"),
     );
     const range = encodeURIComponent("Enquiries!A:G");
+    const submittedAt = new Date().toISOString();
     const response = await fetch(
       `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(GOOGLE_SHEET_ID)}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
       {
         method: "POST",
         headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ values: [[new Date().toISOString(), name, phone, location, course, message, "Contact form"]] }),
+        body: JSON.stringify({ values: [[submittedAt, name, phone, location, course, message, "Contact form"]] }),
         cache: "no-store",
       },
     );
     if (!response.ok) throw new Error(`Google Sheets append failed (${response.status})`);
+    await response.json();
+    const sourceKey = "culinary:" + createHash("sha256").update([GOOGLE_SHEET_ID, 1012543278, submittedAt, phone].join(":")).digest("hex");
+    const crmSecret = process.env.CULINARY_SHEET_SECRET;
+    if (crmSecret) {
+      try {
+        const crmResponse = await fetch("https://crm-backend-f48x.onrender.com/api/integrations/culinary", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-integration-key": crmSecret },
+          body: JSON.stringify({ items: [{ sourceKey, submittedAt, name, phone, location, course, message, source: "Contact form" }] }),
+          cache: "no-store",
+          signal: AbortSignal.timeout(8000),
+        });
+        const crmResult = await crmResponse.json();
+        if (!crmResponse.ok || crmResult.results?.some((result) => result.result === "error")) {
+          console.error("CRM enquiry delivery failed:", crmResponse.status, crmResult);
+        }
+      } catch (crmError) {
+        console.error("CRM enquiry delivery failed:", crmError);
+      }
+    } else {
+      console.error("CRM enquiry delivery is not configured.");
+    }
     return Response.json({ ok: true });
   } catch (error) {
     console.error("Enquiry submission failed:", error);

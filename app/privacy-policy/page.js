@@ -19,7 +19,7 @@ const sections = [
   },
   {
     title: "Website forms and other services",
-    copy: "The contact enquiry form sends the details you enter to a private Google Sheet that our authorized team uses to respond. The brochure and course application forms still open WhatsApp with a prepared message; WhatsApp receives it when it opens, and our team receives it if you choose to send it. The embedded Google Map and links to social platforms are run by those providers under their own privacy policies. Our hosting provider may process basic technical data, such as IP address and browser information, to deliver and secure the website.",
+    copy: "The contact enquiry form sends the details you enter to a private Google Sheet and our customer relationship management system so our authorized team can respond. The brochure and course application forms still open WhatsApp with a prepared message; WhatsApp receives it when it opens, and our team receives it if you choose to send it. The embedded Google Map and links to social platforms are run by those providers under their own privacy policies. Our hosting provider may process basic technical data, such as IP address and browser information, to deliver and secure the website.",
   },
   {
     title: "Keeping and sharing information",
