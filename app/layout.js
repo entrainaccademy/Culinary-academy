@@ -103,7 +103,14 @@ export default function RootLayout({ children }) {
       "@type": "Person",
       name: "Noufal K Keedath",
     },
-    telephone: "+91-7593841013",
+    telephone: "+917593841013",
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+917593841013",
+      contactType: "admissions",
+      areaServed: "IN",
+      availableLanguage: ["English", "Malayalam"],
+    },
     address: postalAddress,
     areaServed: {
       "@type": "Country",
