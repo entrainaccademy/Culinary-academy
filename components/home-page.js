@@ -309,6 +309,17 @@ const googleReviews = [
       "Thank you, Chef Shafer, Rishad, Safwan, Shahana, and the entire Entrain Academy team, for making this experience truly memorable. Keep up the great work! 👏",
     ],
   },
+  {
+    name: "sachin Raj",
+    initials: "SR",
+    quote: "I had a wonderful learning experience at Entrain Academy, where I recently completed training in Fried Chicken preparation. The training was well-structured, practical, and informative.",
+    fullReview: [
+      "The best part was the hands-on experience, where I got to learn the techniques, preparation methods, seasoning, marination, coating, and frying processes in detail. The guidance and support provided throughout the course made learning easy and enjoyable.",
+      "I’m truly grateful to the trainers and the entire Entrain Academy team for sharing their knowledge and helping me gain valuable practical skills.",
+      "Highly recommended for anyone who wants to learn professional food preparation and take their culinary skills to the next level. Looking forward to applying everything I’ve learned!",
+      "Thank you, Entrain Academy, for this amazing experience!",
+    ],
+  },
 ];
 
 function GoogleReviewCard({ review }) {
@@ -716,7 +727,7 @@ export function HomePage() {
               <p className="eyebrow">Google reviews</p>
               <h2 id="google-reviews-heading" className="display-title mt-3 text-3xl sm:text-4xl md:text-5xl">Voices of our students</h2>
             </Reveal>
-            <div className="mx-auto mt-10 grid max-w-5xl gap-5 md:grid-cols-2 md:items-stretch md:gap-6">
+            <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 md:items-start md:gap-6 lg:grid-cols-3">
               {googleReviews.map((review) => <GoogleReviewCard key={review.name} review={review} />)}
             </div>
           </div>
