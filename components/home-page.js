@@ -320,7 +320,39 @@ const googleReviews = [
       "Thank you, Entrain Academy, for this amazing experience!",
     ],
   },
+  { name: "mohamed yousuf", initials: "M", quote: "Good place to learn..." },
+  { name: "Safa Fathima", initials: "SF", quote: "Best institute ever" },
+  { name: "Mohammed Farhan", initials: "MF", quote: "Very nice n co operative chefs" },
+  { name: "Shibil Shibi", initials: "SS", quote: "Good" },
+  { name: "GM Ali", initials: "GA", quote: "Good" },
+  { name: "Syed Abdul waseem Waseem", initials: "SW" },
+  { name: "Hiba A", initials: "HA" },
+  { name: "Harsha Chavan", initials: "HC" },
+  { name: "mahesh. csc48", initials: "M" },
+  { name: "mohd.zubair Ansari", initials: "MA" },
+  { name: "Murthy JSM", initials: "M" },
+  { name: "Fahad Ahmed", initials: "FA" },
+  { name: "Abu Badat", initials: "AB" },
 ];
+
+function GoogleReviews() {
+  const [showAll, setShowAll] = useState(false);
+  const visible = showAll ? googleReviews : googleReviews.slice(0, 3);
+  return (
+    <>
+      <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 md:items-start md:gap-6 lg:grid-cols-3">
+        {visible.map((review) => <GoogleReviewCard key={review.name} review={review} />)}
+      </div>
+      {googleReviews.length > 3 && (
+        <div className="mt-8 text-center">
+          <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
+            {showAll ? "Show fewer reviews" : `View all ${googleReviews.length} reviews`}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
 
 function GoogleReviewCard({ review }) {
   return (
@@ -332,8 +364,8 @@ function GoogleReviewCard({ review }) {
         </div>
         <FcGoogle className="size-6 shrink-0" aria-hidden="true" />
       </div>
-      <p className="mt-5 text-lg tracking-[.08em] text-[#f9ab00]" aria-label="5 out of 5 stars">★★★★★</p>
-      <blockquote className="mt-3 text-sm leading-7 text-[#3c4043] sm:text-base">“{review.quote}”</blockquote>
+      <p className={`text-lg tracking-[.08em] text-[#f9ab00] ${review.quote ? "mt-5" : "mt-4"}`} aria-label="5 out of 5 stars">★★★★★</p>
+      {review.quote && <blockquote className="mt-3 text-sm leading-7 text-[#3c4043] sm:text-base">“{review.quote}”</blockquote>}
       {review.fullReview && (
         <details className="group mt-4 border-t border-[#e8eaed] pt-4 text-sm leading-7 text-[#3c4043]">
           <summary className="w-fit cursor-pointer font-semibold text-[#1a73e8] hover:underline">Read more</summary>
@@ -727,9 +759,7 @@ export function HomePage() {
               <p className="eyebrow">Google reviews</p>
               <h2 id="google-reviews-heading" className="display-title mt-3 text-3xl sm:text-4xl md:text-5xl">Voices of our students</h2>
             </Reveal>
-            <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 md:items-start md:gap-6 lg:grid-cols-3">
-              {googleReviews.map((review) => <GoogleReviewCard key={review.name} review={review} />)}
-            </div>
+            <GoogleReviews />
           </div>
         </section>
 
