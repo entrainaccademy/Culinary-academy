@@ -346,7 +346,7 @@ function GoogleReviews() {
       {googleReviews.length > 3 && (
         <div className="mt-8 text-center">
           <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-            {showAll ? "Show fewer reviews" : `View all ${googleReviews.length} reviews`}
+            {showAll ? "Show fewer reviews" : "View all reviews"}
           </button>
         </div>
       )}
