@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, MapPin, Phone, Plane, Train, Home as HomeIcon, UtensilsCrossed, Store, ChefHat, PartyPopper, Check } from "lucide-react";
+import { ArrowRight, ChevronDown, MapPin, Phone, Plane, Train, Bus, Home as HomeIcon, UtensilsCrossed, Store, ChefHat, PartyPopper, Check } from "lucide-react";
 import { BrochureDownload } from "@/components/brochure-download";
 import { CourseApplication } from "@/components/course-application";
 import { ContactForm } from "@/components/contact-form";
@@ -59,7 +59,8 @@ const steps = [
 const outstation = [
   [Plane, "By Air", "Calicut International Airport (CCJ) is the nearest airport, around 25 km from Manjeri, with regular domestic flights connecting major Indian cities."],
   [Train, "By Rail", "Tirur Railway Station is the nearest major railhead, well connected to Kozhikode, Kochi, Thiruvananthapuram and other major cities across India."],
-  [HomeIcon, "Where to Stay", "Message us on WhatsApp and we'll help you find nearby accommodation for your course dates."],
+  [Bus, "By Bus", "Manjeri is well connected by KSRTC and private buses to Kozhikode, Kochi and other major towns across Kerala."],
+  [HomeIcon, "Where to Stay", "We provide accommodation with all facilities near the academy, for ladies and gents separately. Message or call us before your batch starts and we'll help you with the arrangements."],
 ];
 
 const faqs = [
@@ -67,9 +68,9 @@ const faqs = [
   ["How many days is the course, and is it hands-on?", "It's a 5-day intensive class, and training is fully hands-on — every student cooks every recipe themselves rather than only watching a demonstration."],
   ["Do I need prior cooking experience to join?", "No. The course is built for both beginners and existing food-business owners who want to add shawarma, shawai and Al Faham to their menu."],
   ["What is Al Faham?", "Al Faham is a charcoal-grilled, spice-marinated chicken dish popular across Kerala's Gulf-style food stalls and restaurants — this course covers 4 varieties of it."],
-  ["Where is the academy located?", "Entrain Culinary Academy is at Veemboor - Mariyad School Road, Manjeri, Malappuram, Kerala."],
-  ["Can students from outside Kerala join this course?", "Yes — students travel from across India to attend. Calicut International Airport and Tirur Railway Station are both well connected, and we can help you plan your visit."],
-  ["Is accommodation available for outstation students?", "Message us on WhatsApp before your batch starts and we'll help you find nearby stay options for the course duration."],
+  ["Where is the academy located?", "Entrain Culinary Academy is at Veemboor - Mariyad School Road, Manjeri, Malappuram, Kerala 676122."],
+  ["Can students from outside Kerala join this course?", "Yes — students travel from across India to attend. Calicut International Airport, Tirur Railway Station and regular bus services are all well connected, and we can help you plan your visit."],
+  ["Is accommodation available for outstation students?", "Yes. We provide accommodation with all facilities near the academy for both ladies and gents, separately. Message or call us before your batch starts and we'll help you with the arrangements."],
 ];
 
 const courseSchema = {
@@ -199,7 +200,7 @@ export default function ShawarmaShawaiCoursePage() {
       <section id="outstation" className="py-20 md:py-28">
         <div className="container-shell">
           <div className="max-w-2xl text-center mx-auto"><h2 className="display-title text-3xl sm:text-4xl md:text-5xl">Joining From Outside Kerala</h2><p className="mt-5 text-sm leading-7 text-muted md:text-base">Students travel from across India for this course. Here's how to plan your visit to Manjeri.</p></div>
-          <div className="mt-11 grid gap-6 md:grid-cols-3">
+          <div className="mt-11 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {outstation.map(([Icon, heading, copy]) => (
               <div key={heading} className="rounded-xl border border-border-subtle bg-[#f2ece3] p-7">
                 <Icon aria-hidden="true" strokeWidth={1.25} className="mb-5 size-9 text-accent" />
@@ -223,7 +224,7 @@ export default function ShawarmaShawaiCoursePage() {
             </div>
             <div className="mt-9 border-t border-primary/20 pt-7">
               <a href={callLink} className="inline-flex items-center gap-3 text-lg font-bold hover:text-dark-section"><Phone className="size-5 text-accent" />{phoneDisplay}</a>
-              <p className="mt-4 flex items-center gap-2 text-sm text-primary/70"><MapPin className="size-4 text-accent" />Manjeri, Malappuram, Kerala</p>
+              <p className="mt-4 flex items-center gap-2 text-sm text-primary/70"><MapPin className="size-4 text-accent" />Manjeri, Malappuram, Kerala 676122</p>
             </div>
           </div>
           <div className="bg-[#f5efe6] p-7 sm:p-10 lg:p-14">
