@@ -10,8 +10,8 @@ import { callLink, phoneDisplay, siteUrl, whatsappNumber } from "@/lib/site";
 import { breadcrumbSchema, organizationId, postalAddress } from "@/lib/schema";
 
 const path = "/courses/shawarma-shawai";
-const title = "Shawarma & Shawai Making Course in Kerala | Entrain Academy";
-const description = "5-day hands-on shawarma, shawai & Al Faham course in Malappuram, Kerala, open to students from across India. Learn 11 recipes with fully hands-on training. Enroll today.";
+const title = "Professional Shawarma and Shawai Courses | Entrain Academy Kerala, India";
+const description = "Learn professional shawarma, shawai & Al Faham making in a 5-day hands-on course in Kerala. Open to students from across India. Enroll on WhatsApp today.";
 
 export const metadata = {
   title: { absolute: title },
@@ -104,7 +104,7 @@ export default function ShawarmaShawaiCoursePage() {
         <div className="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-accent/15 blur-3xl" />
         <div className="container-shell relative grid min-h-[570px] items-center gap-10 py-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:py-20">
           <div className="max-w-3xl">
-            <h1 className="font-serif text-[clamp(2.65rem,5.5vw,5.15rem)] leading-[1.08] tracking-[-.045em]">Professional Shawarma &amp; Shawai Making <span className="text-accent">Course</span></h1>
+            <h1 className="font-serif text-[clamp(2.65rem,5.5vw,5.15rem)] leading-[1.08] tracking-[-.045em]">Professional Shawarma and Shawai <span className="text-accent">Courses</span></h1>
             <p className="mt-7 max-w-xl text-base leading-8 text-muted md:text-lg">Learn to make 4 shawarma recipes, 3 shawai specialities and 4 Al Faham varieties through fully hands-on training — a 5-day intensive class in Kerala, open to students from anywhere in India who want to start or upgrade a shawarma business.</p>
             <div className="mt-9 flex flex-wrap gap-3">
               <a href={enrollLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-13 items-center gap-3 rounded-full bg-accent px-6 text-sm font-bold text-dark-section transition hover:bg-[#c39653] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">Enroll now on WhatsApp <ArrowRight className="size-4" /></a>
