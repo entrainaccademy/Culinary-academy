@@ -293,6 +293,11 @@ function TestimonialMarquee() {
 
 const googleReviews = [
   {
+    name: "AMEER Palliyalil",
+    initials: "AP",
+    quote: "Better hands on and business focussed training",
+  },
+  {
     name: "MD MISBAH AHSAN",
     initials: "MA",
     quote: "No 1 Very Good Culinary school",
@@ -325,6 +330,8 @@ const googleReviews = [
   { name: "Mohammed Farhan", initials: "MF", quote: "Very nice n co operative chefs" },
   { name: "Shibil Shibi", initials: "SS", quote: "Good" },
   { name: "GM Ali", initials: "GA", quote: "Good" },
+  { name: "ShivananD Kumbar", initials: "SK" },
+  { name: "MOHAMED HUSSAIN", initials: "MH" },
   { name: "Syed Abdul waseem Waseem", initials: "SW" },
   { name: "Hiba A", initials: "HA" },
   { name: "Harsha Chavan", initials: "HC" },
@@ -336,21 +343,44 @@ const googleReviews = [
 ];
 
 function GoogleReviews() {
-  const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? googleReviews : googleReviews.slice(0, 3);
+  const reduceMotion = useReducedMotion();
+  const rowRef = useRef(null);
+  const [distance, setDistance] = useState(0);
+
+  useEffect(() => {
+    function measure() {
+      if (rowRef.current) setDistance(rowRef.current.scrollWidth);
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
   return (
-    <>
-      <div className="mx-auto mt-10 grid max-w-6xl gap-5 md:grid-cols-2 md:items-start md:gap-6 lg:grid-cols-3">
-        {visible.map((review) => <GoogleReviewCard key={review.name} review={review} />)}
-      </div>
-      {googleReviews.length > 3 && (
-        <div className="mt-8 text-center">
-          <button type="button" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} className={cn(buttonVariants({ variant: "outline", size: "lg" }))}>
-            {showAll ? "Show fewer reviews" : "View all reviews"}
-          </button>
+    <div className="relative mt-10 overflow-hidden py-2">
+      <motion.div
+        className="flex w-max gap-6 pr-6"
+        animate={reduceMotion || !distance ? undefined : { x: [0, -distance] }}
+        transition={{ duration: Math.max(28, distance / 65), repeat: Infinity, ease: "linear" }}
+      >
+        <div ref={rowRef} className="flex gap-6" role="list" aria-label="Google reviews">
+          {googleReviews.map((review) => (
+            <div key={review.name} className="w-70 shrink-0 sm:w-90">
+              <GoogleReviewCard review={review} />
+            </div>
+          ))}
         </div>
-      )}
-    </>
+        <div className="flex gap-6" aria-hidden="true">
+          {googleReviews.map((review) => (
+            <div key={`duplicate-${review.name}`} className="w-70 shrink-0 sm:w-90">
+              <GoogleReviewCard review={review} />
+            </div>
+          ))}
+        </div>
+      </motion.div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-linear-to-r from-[#f8f9fa] to-transparent sm:w-24" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-linear-to-l from-[#f8f9fa] to-transparent sm:w-24" />
+    </div>
   );
 }
 
@@ -759,8 +789,8 @@ export function HomePage() {
               <p className="eyebrow">Google reviews</p>
               <h2 id="google-reviews-heading" className="display-title mt-3 text-3xl sm:text-4xl md:text-5xl">Voices of our students</h2>
             </Reveal>
-            <GoogleReviews />
           </div>
+          <GoogleReviews />
         </section>
 
         <section className="py-20 md:py-24"><Reveal className="container-shell"><div className="relative overflow-hidden border border-border-subtle bg-[#f2ece3] px-6 py-12 text-center sm:px-12 md:py-16"><div className="absolute left-1/2 top-0 h-px w-28 -translate-x-1/2 bg-accent" /><p className="eyebrow">Your next step</p><h2 className="display-title mx-auto mt-4 max-w-3xl text-3xl sm:text-4xl md:text-5xl">Ready to turn your interest into practical skill?</h2><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted">Talk to our team about the program that best fits your business goals or culinary career.</p><a href="tel:+917593841013" aria-label="Call Entrain Academy at 7593841013" className={cn(buttonVariants({ size: "lg" }), "mt-8")}><Phone className="size-4" /> Call Our Team</a></div></Reveal></section>
