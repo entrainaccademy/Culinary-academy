@@ -7,7 +7,7 @@ import { courseDetails } from "@/lib/courses";
 
 const fieldClassName = "mt-2 w-full rounded-md border border-border-subtle px-4 font-normal outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20";
 
-export function ContactForm({ defaultCourse = "Not sure yet", lightFields = false }) {
+export function ContactForm({ defaultCourse = "Not sure yet", lightFields = false, actions = null }) {
   const [sent, setSent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -64,13 +64,12 @@ export function ContactForm({ defaultCourse = "Not sure yet", lightFields = fals
           {courseDetails.map((course) => <option key={course.slug}>{course.title}</option>)}
         </select>
       </label>
-      <label className="block text-sm font-bold text-primary">
-        Message <span className="font-normal text-muted">(optional)</span>
-        <textarea name="message" rows={4} className={`${inputClassName} resize-y py-3`} />
-      </label>
-      <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
-        {submitting ? "Sending..." : "Send enquiry"} <Send className="size-4" />
-      </Button>
+      <div className="flex flex-wrap items-center gap-4">
+        <Button type="submit" size="lg" disabled={submitting} className="w-full sm:w-auto">
+          {submitting ? "Sending..." : "Send enquiry"} <Send className="size-4" />
+        </Button>
+        {actions}
+      </div>
       {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
       {sent && (
         <p role="status" className="flex items-start gap-2 text-sm leading-6 text-muted">

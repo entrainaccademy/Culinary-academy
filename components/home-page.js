@@ -27,6 +27,7 @@ import { useEffect, useRef, useState } from "react";
 import { FaInstagram } from "react-icons/fa";
 import { FcGoogle } from "react-icons/fc";
 import { SiteShell } from "@/components/site-shell";
+import { ContactForm } from "@/components/contact-form";
 import { Reveal, rise, stagger } from "@/components/reveal";
 import { buttonVariants } from "@/components/ui/button";
 import { IndiaReachGlobe } from "@/components/ui/india-reach-globe";
@@ -793,7 +794,22 @@ export function HomePage() {
           <GoogleReviews />
         </section>
 
-        <section className="py-20 md:py-24"><Reveal className="container-shell"><div className="relative overflow-hidden border border-border-subtle bg-[#f2ece3] px-6 py-12 text-center sm:px-12 md:py-16"><div className="absolute left-1/2 top-0 h-px w-28 -translate-x-1/2 bg-accent" /><p className="eyebrow">Your next step</p><h2 className="display-title mx-auto mt-4 max-w-3xl text-3xl sm:text-4xl md:text-5xl">Ready to turn your interest into practical skill?</h2><p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted">Talk to our team about the program that best fits your business goals or culinary career.</p><a href="tel:+917593841013" aria-label="Call Entrain Academy at 7593841013" className={cn(buttonVariants({ size: "lg" }), "mt-8")}><Phone className="size-4" /> Call Our Team</a></div></Reveal></section>
+        <section id="enquiry" className="border-t border-border-subtle bg-[#f2ece3] py-20 md:py-24">
+          <div className="container-shell">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <h2 className="display-title text-3xl sm:text-4xl md:text-5xl">Ready to turn your interest into practical skill?</h2>
+              <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted">Fill in your details and our team will get back to you, or call us directly.</p>
+            </Reveal>
+            <Reveal delay={0.1} className="relative mx-auto mt-8 max-w-2xl border border-border-subtle bg-background p-6 shadow-[0_8px_30px_rgba(15,31,48,0.05)] sm:p-10">
+              <ContactForm
+                lightFields
+                actions={
+                  <a href="tel:+917593841013" aria-label="Call Entrain Academy at 7593841013" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "w-full sm:w-auto")}><Phone className="size-4" /> Call Our Team</a>
+                }
+              />
+            </Reveal>
+          </div>
+        </section>
       </main>
 
       <AnimatePresence>

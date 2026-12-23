@@ -150,7 +150,7 @@ export function Footer() {
   );
 }
 
-const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello Entrain Academy, I would like to know more about your courses.")}`;
+const whatsappLink = `https://wa.me/${whatsappNumber}`;
 
 // WhatsApp shows on every screen; the call button is phone-sized screens only, where a tap can dial.
 function FloatingContact() {

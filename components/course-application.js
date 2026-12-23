@@ -28,8 +28,7 @@ export function CourseApplication({ courseTitle }) {
       `Name: ${form.get("name")}`,
       `Phone: ${form.get("phone")}`,
       `Location: ${form.get("location")}`,
-      form.get("message") ? `Message: ${form.get("message")}` : null,
-    ].filter(Boolean).join("\n");
+    ].join("\n");
 
     window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     closeForm();
@@ -71,10 +70,6 @@ export function CourseApplication({ courseTitle }) {
           <label className="block text-sm font-bold">
             City / location
             <input name="location" required autoComplete="address-level2" className="mt-2 h-12 w-full rounded-md border border-border-subtle bg-[#f2ece3] px-4 font-normal outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20" />
-          </label>
-          <label className="block text-sm font-bold">
-            Message <span className="font-normal text-muted">(optional)</span>
-            <textarea name="message" rows="3" className="mt-2 w-full resize-y rounded-md border border-border-subtle bg-[#f2ece3] px-4 py-3 font-normal outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/20" />
           </label>
           <Button type="submit" size="lg" className="w-full">
             Continue to WhatsApp <Send className="size-4" />
